@@ -1,0 +1,56 @@
+@startuml diagram
+
+skinparam linetype ortho
+
+class NeuralNetworkBuilder{
+    + buildFromXML(path: string): NeuralNetwork
+    + buildForTraining(layerSizes: initializer_list<size_t>): NeuralNetwork
+}
+note left of NeuralNetworkBuilder
+    - `buildFromXML` builds a network from an XML file
+    that provides topology AND parameters (weights and biases).
+
+    - `buildForTraining` builds a network from only number of
+    inputs and layers sizes, it fills weights with random
+    values between -0.5 and 0.5, and sets bias to 0. The
+    network is made to be trained after.
+endnote
+
+class Neuron{
+    - mWeights: vector<float>
+    - mBias: float
+    - mFunc: ActivationFunc
+    + execute(inputs: vector<float>): float
+    + getWeights(): vector<float>&
+    + getBias(): float&
+    + setActivationFunc(func: ActivationFunc)
+}
+class Layer{
+    - mNeurons: vector<unique_ptr<Neuron>>
+    + execute(inputs: vector<float>): vector<float>
+    + addNeuron(): Neuron*
+    + getNeurons(): vector<unique_ptr<Neuron>>&
+}
+class NeuralNetwork{
+    - mLayers: vector<std::unique_ptr<Layer>>
+    + execute(inputs: vector<float>): vector<float>
+    + train(epsilon: float, data: TrainingData, trainingRate: float, successCondition: int, maxIterations: int)
+    - forwardWalk(inputs: vector<float>, cache: ForwardWalkCache)
+}
+note left of NeuralNetwork::forwardWalk
+    this private method is used in the training
+    process only. It is basicly a copy of
+    `execute` that caches neurons output and
+    input in the cache argument.
+endnote
+
+NeuralNetworkBuilder "builds"--> NeuralNetwork
+NeuralNetwork "1"--* "*"Layer
+Layer "1" --* "*"Neuron
+
+
+class Client
+
+Client "creates network with" ..> NeuralNetworkBuilder
+Client "trains and/or uses"..> NeuralNetwork
+@enduml

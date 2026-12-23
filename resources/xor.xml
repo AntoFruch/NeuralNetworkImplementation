@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- XOR gate-->
+<Network n_inputs="2" activation="Step">
+    <Layer>
+        <!-- (notA).B -->
+        <Neuron label="(notA).B" bias="0.5">
+            <weight value="-1"/>
+            <weight value="1"/>
+        </Neuron>
+        <!-- A.(notB) -->
+        <Neuron label="A.(notB)" bias="0.5">
+            <weight value="1"/>
+            <weight value="-1"/>
+        </Neuron>
+    </Layer>
+    <Layer>
+        <!-- A+B -->
+        <Neuron label="A+B" bias="0.5">
+            <weight value="1"/>
+            <weight value="1"/>
+        </Neuron>
+    </Layer>
+</Network>
